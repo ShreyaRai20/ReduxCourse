@@ -1,4 +1,5 @@
 import {createStore} from 'redux'
+import { myCreateStore } from './myRedux'
 
 
 const INCREMENT = "increment"
@@ -52,6 +53,8 @@ function stateUpdater(state = {count:0},action){
 const store = createStore(stateUpdater,
     window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
 )
+const myStore = myCreateStore(stateUpdater)
+console.log("mystore: ",myStore)
 
 console.log(store)
 
@@ -74,6 +77,26 @@ store.subscribe(()=>{
 
 // store.dispatch({type:DECREMENT_BY,payload:{ val:10}
 // })
+
+let newState = myStore.dispatch({type:INCREMENT})
+console.log(newState)
+
+newState =myStore.dispatch({type:INCREMENT})
+console.log(newState)
+
+newState =myStore.dispatch({type:INCREMENT})
+console.log(newState)
+
+newState =myStore.dispatch({type:INCREMENT})
+console.log(newState)
+
+newState =myStore.dispatch({type:INCREMENT_BY,payload:{ val:20}
+})
+console.log(newState)
+
+newState = myStore.dispatch({type:DECREMENT_BY,payload:{ val:10}
+})
+console.log(newState)
 
 
 // setInterval(()=>{
