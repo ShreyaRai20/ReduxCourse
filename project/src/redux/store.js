@@ -49,7 +49,9 @@ function stateUpdater(state = {count:0},action){
 }
 
 
-const store = createStore(stateUpdater)
+const store = createStore(stateUpdater,
+    window.__REDUX_DEVTOOLS_EXTENSION__ && window.__REDUX_DEVTOOLS_EXTENSION__()
+)
 
 console.log(store)
 
@@ -59,18 +61,26 @@ store.subscribe(()=>{
 
 // dispatch(action)
 
-store.dispatch({type:INCREMENT})
+// store.dispatch({type:INCREMENT})
 
-store.dispatch({type:INCREMENT})
+// store.dispatch({type:INCREMENT})
 
-store.dispatch({type:INCREMENT})
+// store.dispatch({type:INCREMENT})
 
-store.dispatch({type:INCREMENT})
+// store.dispatch({type:INCREMENT})
 
-store.dispatch({type:INCREMENT_BY,payload:{ val:20}
-})
+// store.dispatch({type:INCREMENT_BY,payload:{ val:20}
+// })
 
-store.dispatch({type:DECREMENT_BY,payload:{ val:10}
-})
+// store.dispatch({type:DECREMENT_BY,payload:{ val:10}
+// })
+
+
+// setInterval(()=>{
+//     store.dispatch({type:DECREMENT
+// })
+// },2000)
+
+// unsubscribe()
 
 export default store
