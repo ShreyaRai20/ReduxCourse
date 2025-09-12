@@ -2,13 +2,16 @@ import {createStore} from 'redux'
 import { myCreateStore } from './myRedux'
 
 
+const initialState = {count:0}
+
+
 const INCREMENT = "increment"
 const DECREMENT = "decrement"
 const INCREMENT_BY = "incrementBy"
 const DECREMENT_BY ="decrementBy"
 const RESET = "reset"
 
-function stateUpdater(state = {count:0},action){
+function stateUpdater(state = initialState,action){
     // if(action.type ===INCREMENT){
     //     return {...state,count : state.count+1}
     // }
